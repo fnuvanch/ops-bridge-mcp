@@ -26,6 +26,8 @@
 
 **The Ops Console** is a web UI over the same tools, so people can see what the AI sees: incident triage, live sensor gauges, a role switcher to watch permissions apply, and buttons that break the ticketing system on purpose to show the system recovering.
 
+**Related project:** [The Digital Bridge](https://github.com/fnuvanch/digital-bridge) connects the systems where incidents are raised, such as ServiceNow, to specialist modules like this one. It already syncs incidents from ServiceNow; a later phase routes them to ops-bridge-mcp for triage and writes the findings back onto the ticket.
+
 ## What this project demonstrates
 
 | Skill | Where to look |
