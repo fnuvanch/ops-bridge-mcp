@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ops Bridge Console</title>
   <meta name="description" content="Triage FAL incidents, act on them through RBAC-governed ITSM tools, and watch the resilience layer recover from injected faults.">
-  <link rel="stylesheet" href="/static/console.css">
+  <link rel="stylesheet" href="/static/console.css?v=2">
 </head>
 <body>
   <header class="strip">
     <div class="brand">
       <span class="brand-name">Ops Bridge</span>
-      <span class="brand-sub">FAL incident console</span>
+      <span class="brand-sub">Final assembly line incidents</span>
     </div>
 
     <div class="role" role="radiogroup" aria-labelledby="role-label">
@@ -74,8 +74,8 @@
 
     <aside class="side" aria-label="Resilience controls and activity">
       <section class="block">
-        <h2 class="panel-title">Fault injection</h2>
-        <p class="hint">Breaks the mock ITSM so you can watch retries, token refresh, and the circuit breaker. Then create a work order.</p>
+        <h2 class="panel-title">Failure drill</h2>
+        <p class="hint">Demo controls. These break the mock ticketing system only, so you can watch retries, token refresh, and the circuit breaker recover. Pick one, then create a work order.</p>
         <div class="faults">
           <button type="button" class="btn btn-fault" data-chaos='{"fail_next_429":2}'>Rate-limit next 2 calls</button>
           <button type="button" class="btn btn-fault" data-chaos='{"fail_next_503":2}'>Make ITSM unavailable twice</button>
@@ -103,6 +103,6 @@
     </aside>
   </main>
 
-  <script src="/static/console.js"></script>
+  <script src="/static/console.js?v=2"></script>
 </body>
 </html>

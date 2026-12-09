@@ -241,7 +241,7 @@ python -m console            # http://127.0.0.1:8300
 
 - **Incident board and triage:** reconciled SAP/ServiceNow records, ECAM-style sensor gauges against engineering limits, and ranked SOP sections whose citations expand to the exact source lines.
 - **Role switcher:** act as field viewer, ops engineer, or incident commander and watch mutations get allowed or blocked.
-- **Fault injection:** rate limits, 503s, token expiry, and a hard-failure mode that trips the circuit breaker; the status strip shows the breaker countdown, queued outbox items, and token refreshes live.
+- **Failure drill (fault injection):** rate limits, 503s, token expiry, and a hard-failure mode that trips the circuit breaker; the status strip shows the breaker countdown, queued outbox items, and token refreshes live.
 - **Activity log:** the structured audit trail, streaming as you work.
 
 The role switcher is a demo control that sets the trusted operator context directly, so the console binds to `127.0.0.1` and is not an authentication layer. It uses no external fonts or scripts, so it works air-gapped. Use `python -m console --itsm-url http://127.0.0.1:8100` to drive a separately running mock ITSM instead of the embedded one.
