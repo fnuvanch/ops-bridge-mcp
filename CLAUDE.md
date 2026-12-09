@@ -1,0 +1,4 @@
+- Install dependencies with `python -m pip install -e ".[dev]"` before running tests.
+- Run `python data/seed_db.py` before the tests, since they need the seeded telemetry database.
+- Run `python scripts/verify_live_stack.py` as the live MCP stdio and chaos drill after the unit tests.
+- Never add a default or hard-coded JWT signing secret; `OPS_JWT_SECRET` must come from the environment.
