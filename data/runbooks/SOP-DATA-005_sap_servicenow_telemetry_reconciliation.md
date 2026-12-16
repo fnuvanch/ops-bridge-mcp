@@ -1,12 +1,14 @@
+> **Synthetic sample data.** This is a fictional procedure written for the ops-bridge-mcp demo. It is not taken from any aircraft manufacturer or operator, its limits are invented, and it must not be used on real aircraft or equipment.
+
 # SOP-DATA-005: SAP PM / ServiceNow Telemetry Skew & Incident Deduplication Runbook
 
 **Document ID:** SOP-DATA-005
 **Applicability:** Enterprise Ops Data Plane (`ops-bridge-mcp`, SAP PM ECC, ServiceNow FSM)
 **Compliance Authority:** FDE Operational Data Governance Standard v2.4
-**Revision:** 2.4 (Effective 2026-11-01)
+**Revision:** Demo sample (fictional)
 
 ## 1. Known Data Hygiene Failure Modes
-Field telemetry ingested across multi-site plants (Toulouse `TLS-FAL1`, Mobile `MOB-FAL2`, Wichita `ICT-COMP3`) routinely exhibits three synchronization anomalies in `ops_telemetry.db`:
+Field telemetry ingested across multi-site plants (`PLT-A-FAL1`, `PLT-B-FAL2`, `PLT-D-COMP3`) routinely exhibits three synchronization anomalies in `ops_telemetry.db`:
 1. **Duplicate `incident_id` Rows:** Edge gateways retry batch writes when SAP RFC and ServiceNow REST connectors overlap, producing two or more rows for the same `incident_id` (e.g., `INC-2026-0891`). Often one row carries `tail_number` while the second carries `root_cause_code` or updated `status`.
 2. **Missing / NULL Operational Metadata:** Offline ruggedized tablets occasionally flush incident stubs with empty strings `""` or `NULL` in `shift_lead`, `tail_number`, or `root_cause_code`.
 3. **UTC vs. Local Timestamp Skew:** Legacy SAP plant historians emit naive local timestamps (`2026-11-17 09:15:00`) or offset strings (`2026-11-17 08:22:10-06:00`, `2026-11-17T15:22:10+01:00`) alongside strict UTC ISO-8601 (`2026-11-17T14:22:10Z`).

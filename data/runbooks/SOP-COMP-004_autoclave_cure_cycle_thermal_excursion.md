@@ -1,9 +1,11 @@
+> **Synthetic sample data.** This is a fictional procedure written for the ops-bridge-mcp demo. It is not taken from any aircraft manufacturer or operator, its limits are invented, and it must not be used on real aircraft or equipment.
+
 # SOP-COMP-004: CFRP Wing Spar Autoclave Cure Cycle Thermal Excursion & NDT Quarantine Protocol
 
 **Document ID:** SOP-COMP-004
 **Applicability:** Composite Structures Facility - Autoclave Zone 3 (`AUTOCLAVE-Z3`)
-**Compliance Authority:** NADCAP AC7118 / Boeing-Airbus Material Spec BMS-8-276
-**Revision:** 5.1 (Effective 2026-07-30)
+**Compliance Authority:** NADCAP AC7118 / fictional material spec MS-EPX-276
+**Revision:** Demo sample (fictional)
 
 ## 1. Scope & Material Sensitivity
 Carbon-Fiber Reinforced Polymer (CFRP) primary wing spar layups undergo a controlled 180.0 C (+/- 3.0 C) cure dwell under 6.5 bar nitrogen autoclave pressure. Uncontrolled exothermic runaway or PID steam/electric heater overshoot can degrade resin glass-transition temperature ($T_g$) or cause interlaminar delamination.

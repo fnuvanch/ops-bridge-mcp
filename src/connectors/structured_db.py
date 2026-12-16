@@ -29,11 +29,11 @@ _ANY_LIMIT_TAIL_RE = re.compile(r"\bLIMIT\b[^()]*$", re.IGNORECASE)
 _STRING_LITERAL_RE = re.compile(r"'(?:[^']|'')*'")
 
 PLANT_TIMEZONES: dict[str, str] = {
-    "TLS-FAL1": "Europe/Paris",
-    "TLS-FAL2": "Europe/Paris",
-    "HAM-FAL3": "Europe/Berlin",
-    "MOB-FAL2": "America/Chicago",
-    "ICT-COMP3": "America/Chicago",
+    "PLT-A-FAL1": "Europe/Paris",
+    "PLT-A-FAL2": "Europe/Paris",
+    "PLT-C-FAL3": "Europe/Berlin",
+    "PLT-B-FAL2": "America/Chicago",
+    "PLT-D-COMP3": "America/Chicago",
 }
 
 

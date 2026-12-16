@@ -63,7 +63,7 @@ async def test_incident_board_lists_and_orders_by_severity(console: httpx.AsyncC
 async def test_triage_returns_reconciled_bundle(console: httpx.AsyncClient) -> None:
     res = (await console.get("/api/incidents/INC-2026-0891/triage")).json()
     assert res["status"] == "OK"
-    assert res["structured_telemetry"]["reconciled_incident"]["tail_number"] == "F-WWBA"
+    assert res["structured_telemetry"]["reconciled_incident"]["tail_number"] == "NB1-TEST-01"
     assert len(res["structured_telemetry"]["component_telemetry"]) == 3
 
 
@@ -85,7 +85,7 @@ async def test_work_order_rbac_and_idempotent_replay(console: httpx.AsyncClient)
 
 
 async def test_escalation_requires_incident_commander(console: httpx.AsyncClient) -> None:
-    body = {"plant_code": "TLS-FAL1", "line_id": "FAL-STN-40", "severity": "SEV-1", "reason": "Blower trip"}
+    body = {"plant_code": "PLT-A-FAL1", "line_id": "FAL-STN-40", "severity": "SEV-1", "reason": "Blower trip"}
     denied = (await console.post("/api/incidents/INC-2026-0891/escalate", json=body, headers=as_role("ops_engineer"))).json()
     assert denied["error_code"] == "RBAC_FORBIDDEN"
     ok = (await console.post("/api/incidents/INC-2026-0891/escalate", json=body, headers=as_role("incident_commander"))).json()
@@ -99,8 +99,8 @@ async def test_sql_guardrail_applies_through_console(console: httpx.AsyncClient)
 
 
 async def test_runbook_lines_only_for_indexed_docs(console: httpx.AsyncClient) -> None:
-    ok = (await console.get("/api/runbooks/SOP-AV-001/lines", params={"start": 8, "end": 10})).json()
-    assert ok["lines"][0] == {"n": 8, "text": "## 1. Purpose and Scope"}
+    ok = (await console.get("/api/runbooks/SOP-AV-001/lines", params={"start": 10, "end": 12})).json()
+    assert ok["lines"][0] == {"n": 10, "text": "## 1. Purpose and Scope"}
     missing = await console.get("/api/runbooks/..%2F..%2Fsrc%2Fauth/lines", params={"start": 1, "end": 5})
     assert missing.status_code == 404
 

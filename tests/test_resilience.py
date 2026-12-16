@@ -68,7 +68,7 @@ async def test_oauth_token_auto_refresh_on_401(resilient_env) -> None:
     with operator_context("ops_engineer"):
         res = await create_work_order(
             incident_id="INC-2026-0891",
-            title="Replace 80VU HEPA mesh & run Megger test",
+            title="Replace AV-RACK-1 HEPA mesh & run Megger test",
             priority="P2",
             work_center="WC-AVIONICS-FAL2",
             idempotency_key=compute_idempotency_key("INC-2026-0891", "create_work_order"),
@@ -99,7 +99,7 @@ async def test_exponential_backoff_recovers_from_429_and_503(resilient_env) -> N
     with operator_context("ops_engineer"):
         res = await create_work_order(
             incident_id="INC-2026-0904",
-            title="Bleed Green/Yellow PTU hydraulic circuit",
+            title="Bleed System 1/System 2 PTU hydraulic circuit",
             priority="P2",
             work_center="WC-HYDRAULICS-01",
             idempotency_key=compute_idempotency_key("INC-2026-0904", "create_work_order"),
@@ -111,7 +111,7 @@ async def test_exponential_backoff_recovers_from_429_and_503(resilient_env) -> N
     with operator_context("incident_commander"):
         esc_res = await escalate_line_stoppage(
             incident_id="INC-2026-0912",
-            plant_code="ICT-COMP3",
+            plant_code="PLT-D-COMP3",
             line_id="AUTOCLAVE-BAY-3",
             severity="SEV-1",
             reason="188.4C cure dwell excursion > 10 minutes",
@@ -130,14 +130,14 @@ async def test_deterministic_idempotency_prevents_duplicate_tickets(resilient_en
     with operator_context("incident_commander"):
         first = await create_work_order(
             incident_id="INC-2026-0891",
-            title="80VU blower isolation",
+            title="AV-RACK-1 blower isolation",
             priority="P1",
             work_center="WC-AVIONICS-FAL2",
             idempotency_key=key1,
         )
         second = await create_work_order(
             incident_id="INC-2026-0891",
-            title="80VU blower isolation (LLM retry)",
+            title="AV-RACK-1 blower isolation (LLM retry)",
             priority="P1",
             work_center="WC-AVIONICS-FAL2",
             idempotency_key=key2,
@@ -152,7 +152,7 @@ async def test_deterministic_idempotency_prevents_duplicate_tickets(resilient_en
         # Missing/short idempotency key must fail cleanly
         invalid = await escalate_line_stoppage(
             incident_id="INC-2026-0891",
-            plant_code="TLS-FAL1",
+            plant_code="PLT-A-FAL1",
             line_id="FAL-STN-40",
             severity="SEV-1",
             reason="Missing key check",
@@ -285,7 +285,7 @@ async def test_diagnose_and_triage_reconciles_hygiene_and_degrades_gracefully(
         assert telemetry["duplicate_records_detected"] is True
         assert telemetry["raw_record_count"] == 2
         reconciled = telemetry["reconciled_incident"]
-        assert reconciled["tail_number"] == "F-WWBA"
+        assert reconciled["tail_number"] == "NB1-TEST-01"
         assert reconciled["shift_lead"] == "M. Laurent"
         assert reconciled["root_cause_code"] == "RC-AV-FOD-PLENUM"
         assert reconciled["updated_at_utc"] == "2026-11-17T14:35:00Z"
@@ -339,7 +339,7 @@ async def test_ticket_transition_and_mcp_resources_and_prompt(resilient_env) -> 
     with operator_context("ops_engineer"):
         wo_res = await create_work_order(
             incident_id="INC-2026-0904",
-            title="Inspect hydraulic priority valve 1031GM",
+            title="Inspect hydraulic priority valve PV-1",
             priority="P2",
             work_center="WC-HYDRAULICS-01",
             idempotency_key=compute_idempotency_key("INC-2026-0904", "create_work_order"),
@@ -350,7 +350,7 @@ async def test_ticket_transition_and_mcp_resources_and_prompt(resilient_env) -> 
             ticket_id=ticket_id,
             new_status="IN_PROGRESS",
             idempotency_key=compute_idempotency_key(ticket_id, "transition_in_progress"),
-            comment="Technician assigned at MOB-FAL2.",
+            comment="Technician assigned at PLT-B-FAL2.",
         )
         assert trans_res["previous_status"] == "OPEN"
         assert trans_res["new_status"] == "IN_PROGRESS"
@@ -457,7 +457,7 @@ async def test_outbox_queues_when_circuit_open_and_replays_after_recovery(tmp_pa
         )
         q2 = await escalate_line_stoppage(
             incident_id="INC-2026-0891",
-            plant_code="TLS-FAL1",
+            plant_code="PLT-A-FAL1",
             line_id="FAL-STN-40",
             severity="SEV-1",
             reason="Queued escalation during outage",

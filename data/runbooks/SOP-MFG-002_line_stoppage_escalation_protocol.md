@@ -1,9 +1,11 @@
+> **Synthetic sample data.** This is a fictional procedure written for the ops-bridge-mcp demo. It is not taken from any aircraft manufacturer or operator, its limits are invented, and it must not be used on real aircraft or equipment.
+
 # SOP-MFG-002: Final Assembly Line (FAL) Andon Stoppage & Escalation Protocol
 
 **Document ID:** SOP-MFG-002
-**Applicability:** Toulouse FAL-1/FAL-2, Mobile FAL-US1, Hamburg FAL-DE3
+**Applicability:** Fictional Plant A (FAL-1, FAL-2), Plant B (FAL-3), Plant C (FAL-4)
 **Compliance Authority:** AS9100D Clause 8.5.1 / Corporate Manufacturing Governance
-**Revision:** 3.8 (Effective 2026-10-12)
+**Revision:** Demo sample (fictional)
 
 ## 1. Purpose and Governance Mandate
 This protocol governs emergency Andon line stoppages across Final Assembly Line (FAL) stations. Uncontrolled line stoppages incur > \$45,000/hour in downstream takt-time disruption and require strict Role-Based Access Control (RBAC) authorization and deterministic audit traceability.

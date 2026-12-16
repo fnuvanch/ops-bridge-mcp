@@ -93,7 +93,7 @@ Note: routing needs group and CI *names*, so the adapter asks for dot-walked fie
 - [ ] **Step 1: Write the failing tests**
 
 ```python
-RECORD = {"sys_id": "a"*32, "number": "INC0010001", "short_description": "80VU blower tripped",
+RECORD = {"sys_id": "a"*32, "number": "INC0010001", "short_description": "AV-RACK-1 blower tripped",
           "description": "", "priority": "1", "state": "2", "category": "manufacturing",
           "assignment_group.name": "Plant Operations", "cmdb_ci.name": "AV-BLOWER-400HZ",
           "correlation_id": "INC-2026-0891", "active": "true", "sys_updated_on": "2026-12-08 09:15:02"}

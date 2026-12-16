@@ -96,7 +96,7 @@ async def run_verification() -> None:
                 )
                 assert triage["status"] == "OK"
                 assert triage["structured_telemetry"]["duplicate_records_detected"] is True
-                assert triage["structured_telemetry"]["reconciled_incident"]["tail_number"] == "F-WWBA"
+                assert triage["structured_telemetry"]["reconciled_incident"]["tail_number"] == "NB1-TEST-01"
                 assert "SOP-AV-001" in triage["runbook_guidance"]["results"][0]["citation"]
                 print(
                     "[STEP 1.1] Triage INC-2026-0891 OK -> "
@@ -118,7 +118,7 @@ async def run_verification() -> None:
                         "escalate_line_stoppage",
                         {
                             "incident_id": "INC-2026-0891",
-                            "plant_code": "TLS-FAL1",
+                            "plant_code": "PLT-A-FAL1",
                             "line_id": "FAL-STN-40",
                             "severity": "SEV-1",
                             "reason": "Unauthorized escalation probe",
@@ -135,7 +135,7 @@ async def run_verification() -> None:
                         "escalate_line_stoppage",
                         {
                             "incident_id": "INC-2026-0891",
-                            "plant_code": "TLS-FAL1",
+                            "plant_code": "PLT-A-FAL1",
                             "line_id": "FAL-STN-40",
                             "severity": "SEV-1",
                             "reason": "ops_engineer cannot halt the line",
@@ -153,10 +153,10 @@ async def run_verification() -> None:
                         "escalate_line_stoppage",
                         {
                             "incident_id": "INC-2026-0891",
-                            "plant_code": "TLS-FAL1",
+                            "plant_code": "PLT-A-FAL1",
                             "line_id": "FAL-STN-40",
                             "severity": "SEV-1",
-                            "reason": "80VU blower thermal trip & ARINC 429 CRC faults",
+                            "reason": "AV-RACK-1 blower thermal trip & ARINC 429 CRC faults",
                             "idempotency_key": esc_key,
                             "operator_role": "incident_commander",
                         },
@@ -167,7 +167,7 @@ async def run_verification() -> None:
                         "escalate_line_stoppage",
                         {
                             "incident_id": "INC-2026-0891",
-                            "plant_code": "TLS-FAL1",
+                            "plant_code": "PLT-A-FAL1",
                             "line_id": "FAL-STN-40",
                             "severity": "SEV-1",
                             "reason": "Retry duplicate call",
@@ -193,7 +193,7 @@ async def run_verification() -> None:
                             "create_work_order",
                             {
                                 "incident_id": "INC-2026-0904",
-                                "title": "Bleed Green/Yellow PTU",
+                                "title": "Bleed System 1/System 2 PTU",
                                 "priority": "P2",
                                 "work_center": "WC-HYDRAULICS-01",
                                 "idempotency_key": idem_key("INC-2026-0904", "create_work_order"),

@@ -61,7 +61,7 @@ async def test_field_viewer_allowed_read_tools_and_blocked_from_mutations(isolat
         assert q_res["status"] == "OK"
         assert q_res["row_count"] > 0
 
-        kb_res = await search_runbooks("A320 avionics bay cooling blower current draw")
+        kb_res = await search_runbooks("NB-1 avionics bay cooling blower current draw")
         assert kb_res["status"] == "OK"
         assert kb_res["result_count"] >= 1
         assert "SOP-AV-001" in kb_res["results"][0]["citation"]
@@ -74,7 +74,7 @@ async def test_field_viewer_allowed_read_tools_and_blocked_from_mutations(isolat
         wo_key = compute_idempotency_key("INC-2026-0891", "create_work_order")
         wo_res = await create_work_order(
             incident_id="INC-2026-0891",
-            title="Inspect 80VU cooling blower",
+            title="Inspect AV-RACK-1 cooling blower",
             priority="P2",
             work_center="WC-AVIONICS-FAL2",
             idempotency_key=wo_key,
@@ -87,7 +87,7 @@ async def test_field_viewer_allowed_read_tools_and_blocked_from_mutations(isolat
         esc_key = compute_idempotency_key("INC-2026-0891", "escalate_line_stoppage")
         esc_res = await escalate_line_stoppage(
             incident_id="INC-2026-0891",
-            plant_code="TLS-FAL1",
+            plant_code="PLT-A-FAL1",
             line_id="FAL-STN-40",
             severity="SEV-1",
             reason="Blower trip",
@@ -117,7 +117,7 @@ async def test_ops_engineer_can_create_work_order_but_cannot_escalate(isolated_e
         wo_key = compute_idempotency_key("INC-2026-0904", "create_work_order")
         wo_res = await create_work_order(
             incident_id="INC-2026-0904",
-            title="Bleed Green/Yellow PTU & inspect priority valve",
+            title="Bleed System 1/System 2 PTU & inspect priority valve",
             priority="P2",
             work_center="WC-HYDRAULICS-01",
             idempotency_key=wo_key,
@@ -129,7 +129,7 @@ async def test_ops_engineer_can_create_work_order_but_cannot_escalate(isolated_e
         esc_key = compute_idempotency_key("INC-2026-0904", "escalate_line_stoppage")
         esc_res = await escalate_line_stoppage(
             incident_id="INC-2026-0904",
-            plant_code="MOB-FAL2",
+            plant_code="PLT-B-FAL2",
             line_id="FAL-HYD-2",
             severity="SEV-1",
             reason="Attempted unauthorized stoppage",
@@ -147,10 +147,10 @@ async def test_incident_commander_can_escalate_line_stoppage(isolated_env) -> No
         esc_key = compute_idempotency_key("INC-2026-0891", "escalate_line_stoppage")
         esc_res = await escalate_line_stoppage(
             incident_id="INC-2026-0891",
-            plant_code="TLS-FAL1",
+            plant_code="PLT-A-FAL1",
             line_id="FAL-STN-40",
             severity="SEV-1",
-            reason="ARINC 429 CRC faults > 10/min with 12HQ thermal trip",
+            reason="ARINC 429 CRC faults > 10/min with CB-BLW-2 thermal trip",
             idempotency_key=esc_key,
         )
         assert esc_res["status"] == "OK"
@@ -240,7 +240,7 @@ async def test_cryptographic_jwt_rbac_enforcement_and_tamper_rejection(isolated_
     with operator_context("field_viewer", jwt_token=viewer_jwt):
         denied = await escalate_line_stoppage(
             incident_id="INC-2026-0891",
-            plant_code="TLS-FAL1",
+            plant_code="PLT-A-FAL1",
             line_id="FAL-STN-40",
             severity="SEV-1",
             reason="Attempted privilege escalation over JWT",
@@ -261,7 +261,7 @@ async def test_cryptographic_jwt_rbac_enforcement_and_tamper_rejection(isolated_
     with operator_context("field_viewer", headers={"X-Operator-Token": ic_jwt}):
         ok = await escalate_line_stoppage(
             incident_id="INC-2026-0891",
-            plant_code="TLS-FAL1",
+            plant_code="PLT-A-FAL1",
             line_id="FAL-STN-40",
             severity="SEV-1",
             reason="Signed IC JWT clearance",

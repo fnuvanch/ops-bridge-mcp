@@ -203,18 +203,18 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
     # - Missing/empty/NULL fields (shift_lead="", root_cause_code=None, tail_number=None)
     # - Timestamp skew: UTC ('Z'), offset ('-06:00', '+01:00'), and naive local timestamps
     incidents_rows = [
-        # Duplicate pair 1: A320 Avionics Bay Blower fault (SAP + ServiceNow duplicate ingest)
+        # Duplicate pair 1: NB-1 Avionics Bay Blower fault (SAP + ServiceNow duplicate ingest)
         {
             "incident_id": "INC-2026-0891",
-            "tail_number": "F-WWBA",
+            "tail_number": "NB1-TEST-01",
             "work_center": "WC-AVIONICS-FAL2",
             "component_code": "AV-BLOWER-400HZ",
             "severity": "SEV-1",
             "status": "OPEN",
-            "summary": "80VU avionics bay cooling blower tripped thermal relay 12HQ; ARINC 429 CRC errors spiking.",
+            "summary": "AV-RACK-1 avionics bay cooling blower tripped thermal relay CB-BLW-2; ARINC 429 CRC errors spiking.",
             "reported_at": "2026-11-17T14:22:10Z",
             "updated_at": None,
-            "plant_code": "TLS-FAL1",
+            "plant_code": "PLT-A-FAL1",
             "shift_lead": "",
             "root_cause_code": None,
         },
@@ -225,43 +225,43 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "component_code": "AV-BLOWER-400HZ",
             "severity": "SEV-1",
             "status": "TRIAGING",
-            "summary": "ServiceNow sync mirror: 80VU cooling blower current draw 12.4A on GPU ground run.",
+            "summary": "ServiceNow sync mirror: AV-RACK-1 cooling blower current draw 12.4A on GPU ground run.",
             "reported_at": "2026-11-17T15:22:10+01:00",
-            "updated_at": "2026-11-17 15:35:00",  # Naive Toulouse local time (+01:00)
-            "plant_code": "TLS-FAL1",
+            "updated_at": "2026-11-17 15:35:00",  # Naive Plant A local time (+01:00)
+            "plant_code": "PLT-A-FAL1",
             "shift_lead": "M. Laurent",
             "root_cause_code": "RC-AV-FOD-PLENUM",
         },
-        # Duplicate pair 2: Hydraulic PTU oscillation in Mobile FAL
+        # Duplicate pair 2: Hydraulic PTU oscillation in Plant B FAL
         {
             "incident_id": "INC-2026-0904",
-            "tail_number": "N518US",
+            "tail_number": "NB1-TEST-03",
             "work_center": "WC-HYDRAULICS-01",
-            "component_code": "HYD-PTU-GRN",
+            "component_code": "HYD-PTU-SYS1",
             "severity": "SEV-2",
             "status": "OPEN",
-            "summary": "Green/Yellow PTU pressure hunting 2810-3240 PSI during Yellow electric pump check.",
+            "summary": "System 1/System 2 PTU pressure hunting 2810-3240 PSI during System 2 electric pump check.",
             "reported_at": "2026-11-17 08:10:00-06:00",
             "updated_at": "2026-11-17T14:18:45Z",
-            "plant_code": "MOB-FAL2",
+            "plant_code": "PLT-B-FAL2",
             "shift_lead": "R. Vance",
             "root_cause_code": None,
         },
         {
             "incident_id": "INC-2026-0904",
-            "tail_number": "N518US",
+            "tail_number": "NB1-TEST-03",
             "work_center": "",
-            "component_code": "HYD-PTU-GRN",
+            "component_code": "HYD-PTU-SYS1",
             "severity": "SEV-2",
             "status": "IN_PROGRESS",
             "summary": "SAP PM duplicate record: PTU thermal sensor approaching 90C relief threshold.",
             "reported_at": "2026-11-17 08:10:00",  # Naive Central time
             "updated_at": "2026-11-17 08:25:12-06:00",
-            "plant_code": "MOB-FAL2",
+            "plant_code": "PLT-B-FAL2",
             "shift_lead": "",
             "root_cause_code": "RC-HYD-AIR-ENTRAINED",
         },
-        # Autoclave thermal excursion (Wichita composites)
+        # Autoclave thermal excursion (Plant D composites)
         {
             "incident_id": "INC-2026-0912",
             "tail_number": "SPAR-BATCH-449",
@@ -272,7 +272,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "summary": "CFRP wing spar cure dwell overshoot to 188.4C for 11 minutes in Zone 3.",
             "reported_at": "2026-11-17 06:45:00",  # Naive US Central time
             "updated_at": "2026-11-17T12:55:00Z",
-            "plant_code": "ICT-COMP3",
+            "plant_code": "PLT-D-COMP3",
             "shift_lead": "K. Chen",
             "root_cause_code": "RC-PID-VALVE-OVERSHOOT",
         },
@@ -287,29 +287,29 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "summary": "DC nutrunner controller calibration drift flagged during rib-to-spar fastening.",
             "reported_at": "2026-11-16T22:40:00Z",
             "updated_at": None,
-            "plant_code": "TLS-FAL1",
+            "plant_code": "PLT-A-FAL1",
             "shift_lead": None,
             "root_cause_code": "",
         },
         # Resolved historical avionics fault for baseline comparison
         {
             "incident_id": "INC-2026-0840",
-            "tail_number": "F-WWBC",
+            "tail_number": "NB1-TEST-02",
             "work_center": "WC-AVIONICS-FAL2",
             "component_code": "AV-BLOWER-400HZ",
             "severity": "SEV-2",
             "status": "RESOLVED",
-            "summary": "82VU extract filter clogged with composite trimming dust; cleaned and verified 8.1A.",
+            "summary": "AV-RACK-2 extract filter clogged with composite trimming dust; cleaned and verified 8.1A.",
             "reported_at": "2026-11-15T10:05:00Z",
             "updated_at": "2026-11-15T13:40:00Z",
-            "plant_code": "TLS-FAL1",
+            "plant_code": "PLT-A-FAL1",
             "shift_lead": "M. Laurent",
             "root_cause_code": "RC-AV-FILTER-FOD",
         },
         # Offline gateway sync failure incident
         {
             "incident_id": "INC-2026-0920",
-            "tail_number": "N522US",
+            "tail_number": "NB1-TEST-04",
             "work_center": "WC-FINAL-TEST",
             "component_code": "EDGE-SYNC-GW1",
             "severity": "SEV-2",
@@ -317,7 +317,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "summary": "Ruggedized tablet batch sync queued duplicate SAP RFC frames during Wi-Fi roaming drop.",
             "reported_at": "2026-11-17T11:02:19-06:00",
             "updated_at": "2026-11-17T17:04:01Z",
-            "plant_code": "MOB-FAL2",
+            "plant_code": "PLT-B-FAL2",
             "shift_lead": "D. Patel",
             "root_cause_code": None,
         },
@@ -333,7 +333,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "priority": "P1",
             "state": "IN_PROGRESS",
             "created_at": "2026-11-17T14:30:00Z",
-            "parts_required": "PN 80VU-HEPA-04, Megger Test Rig",
+            "parts_required": "PN AV-RACK-1-HEPA-04, Megger Test Rig",
         },
         {
             "work_order_id": "WO-SAP-44023",
@@ -343,7 +343,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "priority": "P2",
             "state": "OPEN",
             "created_at": "2026-11-17 08:20:00-06:00",
-            "parts_required": "FIN 1021GM Filter Element, Skydrol LD-4 (2L)",
+            "parts_required": "Filter Element FE-1, Skydrol LD-4 (2L)",
         },
         {
             "work_order_id": "WO-SAP-44031",
@@ -363,15 +363,15 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "priority": "P2",
             "state": "CLOSED",
             "created_at": "2026-11-15T10:15:00Z",
-            "parts_required": "PN 80VU-HEPA-04",
+            "parts_required": "PN AV-RACK-1-HEPA-04",
         },
     ]
     db["work_orders"].insert_all(work_orders_rows)
 
     telemetry_rows = [
-        # F-WWBA Avionics anomalies (INC-2026-0891)
+        # NB1-TEST-01 Avionics anomalies (INC-2026-0891)
         {
-            "tail_number": "F-WWBA",
+            "tail_number": "NB1-TEST-01",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "blower_current_amps",
             "metric_value": 12.4,
@@ -379,10 +379,10 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "threshold_max": 11.5,
             "anomaly_flag": 1,
             "recorded_at": "2026-11-17T14:21:55Z",
-            "facility": "TLS-FAL1",
+            "facility": "PLT-A-FAL1",
         },
         {
-            "tail_number": "F-WWBA",
+            "tail_number": "NB1-TEST-01",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "bay_inlet_temp_c",
             "metric_value": 44.8,
@@ -390,52 +390,52 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "threshold_max": 38.0,
             "anomaly_flag": 1,
             "recorded_at": "2026-11-17 15:21:58+01:00",
-            "facility": "TLS-FAL1",
+            "facility": "PLT-A-FAL1",
         },
         {
-            "tail_number": "F-WWBA",
+            "tail_number": "NB1-TEST-01",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "arinc429_crc_err_rate",
             "metric_value": 14.0,
             "unit": "err/min",
             "threshold_max": 5.0,
             "anomaly_flag": 1,
-            "recorded_at": "2026-11-17 15:22:05",  # Naive local TLS time
-            "facility": "TLS-FAL1",
+            "recorded_at": "2026-11-17 15:22:05",  # Naive local Plant A time
+            "facility": "PLT-A-FAL1",
         },
-        # N518US Hydraulic PTU anomalies (INC-2026-0904)
+        # NB1-TEST-03 Hydraulic PTU anomalies (INC-2026-0904)
         {
-            "tail_number": "N518US",
-            "component_code": "HYD-PTU-GRN",
+            "tail_number": "NB1-TEST-03",
+            "component_code": "HYD-PTU-SYS1",
             "sensor_metric": "hyd_pressure_psi",
             "metric_value": 3240.0,
             "unit": "PSI",
             "threshold_max": 3150.0,
             "anomaly_flag": 1,
             "recorded_at": "2026-11-17 08:09:42-06:00",
-            "facility": "MOB-FAL2",
+            "facility": "PLT-B-FAL2",
         },
         {
-            "tail_number": "N518US",
-            "component_code": "HYD-PTU-GRN",
+            "tail_number": "NB1-TEST-03",
+            "component_code": "HYD-PTU-SYS1",
             "sensor_metric": "hyd_fluid_temp_c",
             "metric_value": 89.6,
             "unit": "C",
             "threshold_max": 88.0,
             "anomaly_flag": 1,
             "recorded_at": "2026-11-17T14:11:05Z",
-            "facility": "MOB-FAL2",
+            "facility": "PLT-B-FAL2",
         },
         {
-            "tail_number": "N518US",
-            "component_code": "HYD-PTU-GRN",
+            "tail_number": "NB1-TEST-03",
+            "component_code": "HYD-PTU-SYS1",
             "sensor_metric": "ptu_case_drain_lpm",
             "metric_value": 0.9,
             "unit": "L/min",
             "threshold_max": 2.4,
             "anomaly_flag": 0,
             "recorded_at": "2026-11-17T14:11:05Z",
-            "facility": "MOB-FAL2",
+            "facility": "PLT-B-FAL2",
         },
         # Autoclave Z3 thermal excursion (INC-2026-0912)
         {
@@ -447,7 +447,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "threshold_max": 185.0,
             "anomaly_flag": 1,
             "recorded_at": "2026-11-17 06:43:10",
-            "facility": "ICT-COMP3",
+            "facility": "PLT-D-COMP3",
         },
         {
             "tail_number": "SPAR-BATCH-449",
@@ -458,11 +458,11 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "threshold_max": 2.0,
             "anomaly_flag": 0,
             "recorded_at": "2026-11-17T12:43:10Z",
-            "facility": "ICT-COMP3",
+            "facility": "PLT-D-COMP3",
         },
-        # Baseline nominal sensor (F-WWBC)
+        # Baseline nominal sensor (NB1-TEST-02)
         {
-            "tail_number": "F-WWBC",
+            "tail_number": "NB1-TEST-02",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "blower_current_amps",
             "metric_value": 8.1,
@@ -470,7 +470,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "threshold_max": 11.5,
             "anomaly_flag": 0,
             "recorded_at": "2026-11-15T13:35:00Z",
-            "facility": "TLS-FAL1",
+            "facility": "PLT-A-FAL1",
         },
     ]
     db["component_telemetry"].insert_all(telemetry_rows)
@@ -498,7 +498,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
     )
     historian_rows = [
         {
-            "tail_number": "F-WWBA",
+            "tail_number": "NB1-TEST-01",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "blower_current_amps",
             "window_start_utc": "2026-11-17T14:21:00Z",
@@ -510,10 +510,10 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "sample_count": 60,
             "threshold_max": 11.5,
             "anomaly_flag": 1,
-            "parquet_partition": "facility=TLS-FAL1/dt=2026-11-17/part-0001.parquet",
+            "parquet_partition": "facility=PLT-A-FAL1/dt=2026-11-17/part-0001.parquet",
         },
         {
-            "tail_number": "F-WWBA",
+            "tail_number": "NB1-TEST-01",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "bay_inlet_temp_c",
             "window_start_utc": "2026-11-17T14:21:00Z",
@@ -525,11 +525,11 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "sample_count": 60,
             "threshold_max": 38.0,
             "anomaly_flag": 1,
-            "parquet_partition": "facility=TLS-FAL1/dt=2026-11-17/part-0001.parquet",
+            "parquet_partition": "facility=PLT-A-FAL1/dt=2026-11-17/part-0001.parquet",
         },
         {
-            "tail_number": "N518US",
-            "component_code": "HYD-PTU-GRN",
+            "tail_number": "NB1-TEST-03",
+            "component_code": "HYD-PTU-SYS1",
             "sensor_metric": "hyd_pressure_psi",
             "window_start_utc": "2026-11-17T14:09:00Z",
             "window_end_utc": "2026-11-17T14:10:00Z",
@@ -540,7 +540,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "sample_count": 120,
             "threshold_max": 3150.0,
             "anomaly_flag": 1,
-            "parquet_partition": "facility=MOB-FAL2/dt=2026-11-17/part-0004.parquet",
+            "parquet_partition": "facility=PLT-B-FAL2/dt=2026-11-17/part-0004.parquet",
         },
         {
             "tail_number": "SPAR-BATCH-449",
@@ -555,10 +555,10 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "sample_count": 60,
             "threshold_max": 185.0,
             "anomaly_flag": 1,
-            "parquet_partition": "facility=ICT-COMP3/dt=2026-11-17/part-0002.parquet",
+            "parquet_partition": "facility=PLT-D-COMP3/dt=2026-11-17/part-0002.parquet",
         },
         {
-            "tail_number": "F-WWBC",
+            "tail_number": "NB1-TEST-02",
             "component_code": "AV-BLOWER-400HZ",
             "sensor_metric": "blower_current_amps",
             "window_start_utc": "2026-11-15T13:35:00Z",
@@ -570,7 +570,7 @@ def seed_database(db_path: Path = DB_PATH, runbooks_dir: Path = RUNBOOKS_DIR) ->
             "sample_count": 60,
             "threshold_max": 11.5,
             "anomaly_flag": 0,
-            "parquet_partition": "facility=TLS-FAL1/dt=2026-11-15/part-0001.parquet",
+            "parquet_partition": "facility=PLT-A-FAL1/dt=2026-11-15/part-0001.parquet",
         },
     ]
     db["historian_rollups"].insert_all(historian_rows)

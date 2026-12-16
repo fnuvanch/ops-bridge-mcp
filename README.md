@@ -10,6 +10,9 @@
 
 *The Ops Console during a failure drill: three sensors are over their engineering limits, the ticketing system is failing, so the circuit breaker is open and a new work order is waiting safely in the outbox instead of being lost.*
 
+
+> **All plant data in this repo is synthetic.** The sensor readings, incidents, work orders and the five procedures in `data/runbooks/` are fictional samples written for this demo, for a made-up airframe ("NB-1") and made-up plants. None of it comes from any aircraft manufacturer, plant or operator, and the procedures must not be used on real aircraft or equipment.
+
 ---
 
 ## In 60 seconds
@@ -95,7 +98,7 @@ Python 3.11+, MCP Python SDK, FastAPI, httpx, Pydantic, SQLite (FTS5), rank-bm25
 
 ## 1. Operational Problem Statement
 In Final Assembly Line (FAL) and Part-145 aircraft maintenance operations, incident triage spans three fragmented planes:
-1. **Dirty Operational Telemetry (SAP PM / ServiceNow):** Duplicate incident rows from dual-stream RFC/REST sync, missing `tail_number`/`shift_lead` metadata from offline tablets, and plant-local vs. UTC timestamp skew (`TLS-FAL1` CET vs. `MOB-FAL2` CST vs. UTC).
+1. **Dirty Operational Telemetry (SAP PM / ServiceNow):** Duplicate incident rows from dual-stream RFC/REST sync, missing `tail_number`/`shift_lead` metadata from offline tablets, and plant-local vs. UTC timestamp skew (`PLT-A-FAL1` CET vs. `PLT-B-FAL2` CST vs. UTC).
 2. **Unstructured Engineering SOPs:** Airworthiness directives, torque/thermal tolerances, and Andon escalation protocols trapped in local Markdown manuals requiring exact section and line-range citations without shipping proprietary IP to external embedding APIs or overloading a 16GB Intel MacBook.
 3. **Mutating ITSM Action Gateways:** Work-order creation and P1 line-stoppage escalations where LLM retry loops risk duplicate tickets, transient `429`/`503` spikes stall containment, expired OAuth tokens drop requests, and unauthorized users must be strictly barred from halting production (`> $45k/hr` takt impact).
 

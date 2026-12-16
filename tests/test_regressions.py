@@ -68,7 +68,7 @@ async def test_operator_role_argument_cannot_escalate_above_env_role(
     monkeypatch.setenv("X_OPERATOR_ROLE", "field_viewer")
     res = await escalate_line_stoppage(
         incident_id="INC-2026-0891",
-        plant_code="TLS-FAL1",
+        plant_code="PLT-A-FAL1",
         line_id="FAL-STN-40",
         severity="SEV-1",
         reason="LLM-supplied privilege escalation attempt",
@@ -187,7 +187,7 @@ async def test_truncation_flag_not_set_for_small_result(env, monkeypatch) -> Non
 
 
 def test_malformed_timestamp_does_not_raise() -> None:
-    assert normalize_timestamp_to_utc("17/11/2026 08:10", "TLS-FAL1") == (None, False)
+    assert normalize_timestamp_to_utc("17/11/2026 08:10", "PLT-A-FAL1") == (None, False)
 
 
 # --- Circuit breaker: caller 4xx errors must not trip the shared breaker ---------------
@@ -286,7 +286,7 @@ async def test_mock_idempotency_scoped_per_endpoint(env) -> None:
         incident_id="INC-1", title="t", priority="P2", work_center="WC", idempotency_key=shared_key
     )
     esc = await env.escalate_line_stoppage(
-        incident_id="INC-1", plant_code="TLS-FAL1", line_id="L1", severity="SEV-1", reason="r",
+        incident_id="INC-1", plant_code="PLT-A-FAL1", line_id="L1", severity="SEV-1", reason="r",
         idempotency_key=shared_key,
     )
     assert wo["ticket_type"] == "WORK_ORDER"

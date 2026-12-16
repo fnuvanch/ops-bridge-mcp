@@ -669,7 +669,7 @@ function initSearch() {
       if (res.status !== "OK") {
         out.replaceChildren(h("p", { class: "action-result", "data-tone": "warning", text: res.message }));
       } else if (!res.results.length) {
-        out.replaceChildren(h("p", { class: "hint", text: "No sections match. Try a component code such as HYD-PTU-GRN or a symptom like cure overshoot." }));
+        out.replaceChildren(h("p", { class: "hint", text: "No sections match. Try a component code such as HYD-PTU-SYS1 or a symptom like cure overshoot." }));
       } else {
         out.replaceChildren(guideList(res.results));
       }
